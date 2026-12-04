@@ -18,7 +18,7 @@ This version has been adapted from the original pill to improve compatibility an
 
 If you encounter any issues with this version, contact **tomate007_** or **sherlockvitinho** in our **Discord community**.
 
-- **Sherlock HnS Discord:** [Join our community](https://discord.gg/EHXbAmpbse)
+- **Sherlock HnS Discord:** [Join our community](https://discord.gg/wCdJfPbyKT)
 
 ---
 
@@ -38,7 +38,7 @@ Esta versão foi adaptada a partir da pill original para melhorar a compatibilid
 
 Se encontrar algum problema com esta versão, entre em contato com **tomate007_** ou **sherlockvitinho** dentro da nossa **comunidade no Discord**.
 
-- **Discord do Sherlock HnS:** [Entre na nossa comunidade](https://discord.gg/EHXbAmpbse)
+- **Discord do Sherlock HnS:** [Entre na nossa comunidade](https://discord.gg/wCdJfPbyKT)
 ---
 
 Origem desta cópia: SteamCMD. Extração com fastgmad. Conteúdo reconstruído com o gmad oficial e conferido por caminho e SHA-256. O manifest original está em `source/addon.original.json`. O manifest de publicação usa até duas tags e inclui todos os arquivos aceitos pelo gmad.
