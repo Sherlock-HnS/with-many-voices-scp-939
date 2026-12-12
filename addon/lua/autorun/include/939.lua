@@ -600,16 +600,18 @@ hook.Add("PostDrawOpaqueRenderables", "wmv_DrawLocalPillPuppet_FirstPerson", fun
 end)
 
 hook.Add("Think", "TrackPillCostumes_wmv", function()
-    for _, ent in ipairs(ents.FindByClass("pill_ent_costume")) do
-        if !IsValid(ent) then continue end
+    -- lista mantida pelo pill base (sem varrer todas as entidades a cada Think)
+    local costumes = pk_pills.getCostumes and pk_pills.getCostumes() or ents.FindByClass("pill_ent_costume")
+    for i = 1, #costumes do
+        local ent = costumes[i]
+        local think = IsValid(ent) and ent.formTable and ent.formTable.think_n_wmv
+        if not think then continue end -- só quem usa esta pill paga o custo
+
         local ply = ent:GetPillUser()
         local puppet = ent:GetPuppet()
-
         if not IsValid(puppet) or not IsValid(ply) then continue end
 
-        if ent.formTable.think_n_wmv then
-            ent.formTable.think_n_wmv(ply, ent)
-        end
+        think(ply, ent)
     end
 end)
 
