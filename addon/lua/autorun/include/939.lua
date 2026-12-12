@@ -80,7 +80,7 @@ local function WMV_GetPillFromSoundEntity(e)
         end
     end
 
-    for _, pillEnt in ipairs(ents.FindByClass("pill_ent_costume")) do
+    for _, pillEnt in ipairs(pk_pills.getCostumes and pk_pills.getCostumes() or ents.FindByClass("pill_ent_costume")) do
         if not IsValid(pillEnt) then continue end
 
         local puppet = pillEnt.GetPuppet and pillEnt:GetPuppet() or nil
@@ -600,16 +600,18 @@ hook.Add("PostDrawOpaqueRenderables", "wmv_DrawLocalPillPuppet_FirstPerson", fun
 end)
 
 hook.Add("Think", "TrackPillCostumes_wmv", function()
-    for _, ent in ipairs(ents.FindByClass("pill_ent_costume")) do
-        if !IsValid(ent) then continue end
+    -- lista mantida pelo pill base (sem varrer todas as entidades a cada Think)
+    local costumes = pk_pills.getCostumes and pk_pills.getCostumes() or ents.FindByClass("pill_ent_costume")
+    for i = 1, #costumes do
+        local ent = costumes[i]
+        local think = IsValid(ent) and ent.formTable and ent.formTable.think_n_wmv
+        if not think then continue end -- só quem usa esta pill paga o custo
+
         local ply = ent:GetPillUser()
         local puppet = ent:GetPuppet()
-
         if not IsValid(puppet) or not IsValid(ply) then continue end
 
-        if ent.formTable.think_n_wmv then
-            ent.formTable.think_n_wmv(ply, ent)
-        end
+        think(ply, ent)
     end
 end)
 
@@ -913,7 +915,7 @@ end)
             if ( pillentity:GetNWInt('Swallhaks', 0) >= CurTime() ) then
                 local entities = {}
 
-                for _, ent in ipairs(ents.GetAll()) do
+                for _, ent in ipairs(pk_pills.getLivingEnts and pk_pills.getLivingEnts() or ents.GetAll()) do
                     if IsValid(ent) then
                         if ent:IsPlayer() or ent:IsNPC() or ent:IsNextBot() then
                             if ent == ply then continue end 
@@ -1322,7 +1324,8 @@ if CLIENT then
         end
     end)
 
-    hook.Add("PostDrawOpaqueRenderables", "wmv_Thermal_GlowPlayers_Master", function()
+    hook.Add("PostDrawOpaqueRenderables", "wmv_Thermal_GlowPlayers_Master", function(bDepth, bSkybox)
+        if bDepth or bSkybox then return end -- desempenho: um passe por frame
         local lp = LocalPlayer()
         if not IsValid(lp) then return end
 
@@ -1959,7 +1962,9 @@ if CLIENT then
         end
     end
 
-    hook.Add("PostDrawTranslucentRenderables", "WMV_AdaptivePredator_DrawSoundRipples", function()
+    hook.Add("PostDrawTranslucentRenderables", "WMV_AdaptivePredator_DrawSoundRipples", function(bDepth, bSkybox)
+        if bDepth or bSkybox then return end -- desempenho: um passe por frame
+        if #WMV_Ripples == 0 then return end -- nada a desenhar: não mexe no estado de render
         local lp = LocalPlayer()
         if not IsValid(lp) then return end
         if not WMV_Is939Player(lp) then return end
@@ -2551,7 +2556,8 @@ if CLIENT then
         })
     end)
 
-    hook.Add("PostDrawTranslucentRenderables", "WMV_939_DrawClientGasClouds", function()
+    hook.Add("PostDrawTranslucentRenderables", "WMV_939_DrawClientGasClouds", function(bDepth, bSkybox)
+        if bDepth or bSkybox then return end -- desempenho: um passe por frame
         local lp = LocalPlayer()
         if not IsValid(lp) then return end
         if not WMV_Is939Player(lp) then return end
@@ -2629,7 +2635,7 @@ if CLIENT then
     local function WMV_Get939Pills()
         local pills = {}
 
-        for _, ent in ipairs(ents.FindByClass("pill_ent_costume")) do
+        for _, ent in ipairs(pk_pills.getCostumes and pk_pills.getCostumes() or ents.FindByClass("pill_ent_costume")) do
             if not IsValid(ent) then continue end
             if not ent.formTable then continue end
             if ent.formTable.hud_id ~= "wmv" then continue end
