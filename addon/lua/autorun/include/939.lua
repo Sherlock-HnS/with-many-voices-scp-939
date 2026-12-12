@@ -3677,6 +3677,7 @@ pk_pills.packStart("SCP-939","SCP-939","icon/scp_icon.png") --the icon of the pi
 pk_pills.register("pill_nexus_scp939",{ -- to give the PILL ITSELF an icon go into the same materials folder but instead of using the ICON folder put it inside a "pills" folder, and name it the same as your pill_
 
     printName="With Many Voices",
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
 	
     model="models/nexus/scp/939/939.mdl", -- the same name as at the top of the qc just with models/ attatched
 	
